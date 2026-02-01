@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesale Masala World</title>
+    <style>
+        body { background: radial-gradient(circle at top, #1a2a33 0%, #0d1418 100%); color: white; font-family: sans-serif; margin: 0; padding: 20px; text-align: center; }
+        .hidden { display: none; }
+        .container { max-width: 600px; margin: auto; background: rgba(28, 41, 51, 0.95); padding: 20px; border-radius: 15px; border: 1px solid #00bcd4; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; }
+        h1 { color: #f1c40f; text-shadow: 2px 2px #000; }
+        h2 { color: #ff4d4d; }
+        input, select, textarea { width: 90%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #00bcd4; background: #0b1418; color: white; }
+        button { width: 95%; padding: 15px; background: #00bcd4; color: #0d1418; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background: #f1c40f; }
+        
+        .product-card { border-bottom: 2px solid #00bcd4; padding: 20px; margin: 15px 0; text-align: left; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .mrp { text-decoration: line-through; color: #ff4d4d; font-size: 14px; }
+        .deal { color: #58d68d; font-size: 22px; font-weight: bold; }
+        
+        /* About Us Section Styling */
+        .about-section { text-align: left; padding: 20px; border-top: 1px solid #555; margin-top: 40px; }
+        .about-section p { font-size: 14px; line-height: 1.6; color: #ccc; }
+
+        /* Help Desk Footer */
+        .help-desk { margin-top: 20px; padding-bottom: 20px; font-size: 14px; color: #aaa; }
+        .help-link { color: #00bcd4; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Wholesale Masala World</h1>
+
+    <div id="login-section" class="container">
+        <h2>Enter Your Mobile/Email</h2>
+        <input type="text" id="user-contact" placeholder="Mobile Number or Email" required>
+        <button onclick="showOtp()">Get Verification Code</button>
+        <div id="otp-box" class="hidden">
+            <input type="text" placeholder="Enter 4-Digit Code (Demo: 1234)">
+            <button onclick="showLanguage()">Verify</button>
+        </div>
+    </div>
+
+    <div id="language-section" class="container hidden">
+        <h2>Select Language</h2>
+        <button onclick="showCatalog('English')">English</button><br><br>
+        <button onclick="showCatalog('Hindi')">Hindi / हिंदी</button><br><br>
+        <button onclick="showCatalog('Gujarati')">Gujarati / ગુજરાતી</button>
+    </div>
+
+    <div id="catalog-section" class="hidden">
+        <input type="text" id="searchInput" onkeyup="searchMasala()" placeholder="Search Masala (Jeera, Loang...)" style="max-width:400px; margin-bottom: 20px;">
+        <div id="masala-list"></div>
+    </div>
+
+    <div id="order-section" class="container hidden">
+        <h2 id="order-title" style="color:#f1c40f">Order Details</h2>
+        
+        <form action="https://formspree.io/f/xrelkgbz" method="POST">
+            <input type="hidden" id="selected-item" name="Product_Name">
+            <input type="hidden" id="selected-weight" name="Order_Weight">
+            
+            <label style="color:#ff4d4d">Full Name *</label>
+            <input type="text" name="Customer_Name" placeholder="Your Name" required>
+            <label style="color:#ff4d4d">Address *</label>
+            <textarea name="Full_Address" placeholder="Complete Delivery Address" required></textarea>
+            <label style="color:#ff4d4d">Pin Code *</label>
+            <input type="text" name="Pincode" pattern="[0-9]{6}" placeholder="6-Digit PIN" required>
+            
+            <h3>Payment Option</h3>
+            <select name="Payment_Method" id="payMethod" required>
+                <option value="UPI">UPI Payment</option>
+                <option value="COD">Cash On Delivery (30% Advance)</option>
+            </select>
+            
+            <button type="submit" style="background:#58d68d; color: black; margin-top:20px;">Confirm & Send Order</button>
+        </form>
+    </div>
+
+    <div class="container about-section">
+        <h2 style="color: #f1c40f; text-align: center;">About Us</h2>
+        <p>
+            Welcome to <strong>Wholesale Masala World</strong>, your trusted partner for premium quality spices. We provide the finest whole and ground spices, sourced directly from the best farms, ensuring purity and authentic flavor.
+        </p>
+        <p>
+            Our mission is to empower businesses with high-grade spices like Jeera, Loang, Elaichi, and more at wholesale rates. We focus on customer satisfaction, transparent dealings, and reliable delivery.
+        </p>
+        <div class="help-desk" style="text-align: center;">
+            <p>Need Help? Contact our Help Desk</p>
+            <p>Email: <a href="mailto:aitmanagement.pvt@gmail.com" class="help-link">aitmanagement.pvt@gmail.com</a></p>
+        </div>
+    </div>
+
+<script>
+    const products = [
+        { name: "Premium Jeera", price: 750 },
+        { name: "Loang (Cloves)", price: 1100 },
+        { name: "Black Pepper", price: 950 },
+        { name: "Elaichi", price: 3200 },
+        { name: "Taj Patta", price: 280 },
+        { name: "Haldi Powder", price: 400 },
+        { name: "Red Mirchi", price: 500 }
+    ];
+
+    const myWhatsAppNumber = "918460722331"; 
+
+    function showOtp() { document.getElementById('otp-box').classList.remove('hidden'); }
+    function showLanguage() { 
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('language-section').classList.remove('hidden');
+    }
+
+    function showCatalog(lang) {
+        document.getElementById('language-section').classList.add('hidden');
+        document.getElementById('catalog-section').classList.remove('hidden');
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const list = document.getElementById('masala-list');
+        list.innerHTML = "";
+        products.forEach(p => {
+            let final = p.price - (p.price * 0.35); 
+            list.innerHTML += `
+                <div class="product-card container">
+                    <h2 style="color:#ff4d4d">${p.name}</h2>
+                    <p class="mrp">Market Rate: ₹${p.price}/kg</p>
+                    <p class="deal">Wholesale: ₹${final.toFixed(0)}/kg</p>
+                    <select id="weight-${p.name}">
+                        <option value="6kg">6 KG (Min)</option>
+                        <option value="10kg">10 KG</option>
+                        <option value="15kg">15 KG</option>
+                    </select>
+                    <button onclick="openOrder('${p.name}')" style="margin-top:10px">Buy Now</button>
+                    <button onclick="connectWA('${p.name}')" style="background:#25d366; margin-top:5px; color:white;">WhatsApp Connect</button>
+                </div>
+            `;
+        });
+    }
+
+    function connectWA(name) {
+        const url = "https://wa.me/" + myWhatsAppNumber + "?text=I want to inquire about wholesale " + name;
+        window.open(url, '_blank');
+    }
+
+    function openOrder(name) {
+        const weight = document.getElementById('weight-'+name).value;
+        document.getElementById('catalog-section').classList.add('hidden');
+        document.getElementById('order-section').classList.remove('hidden');
+        document.getElementById('selected-item').value = name;
+        document.getElementById('selected-weight').value = weight;
+        document.getElementById('order-title').innerText = "Ordering: " + name + " (" + weight + ")";
+        window.scrollTo(0,0);
+    }
+
+    function searchMasala() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('product-card');
+        for (let i = 0; i < cards.length; i++) {
+            if (!cards[i].innerHTML.toLowerCase().includes(input)) cards[i].style.display="none";
+            else cards[i].style.display="block";
+        }
+    }
+</script>
+</body>
+</html>
